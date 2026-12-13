@@ -1,8 +1,8 @@
 {
   "id": "cuevanapro",
   "name": "Cuevana Pro",
-  "version": "0.5.13",
-  "apiVersion": 30,
+  "version": "0.5.14",
+  "apiVersion": 31,
   "entry": "plugin.js",
   "icon": "icon.png",
   "description": "Películas y series en español latino, castellano o en su idioma original de Cuevana (cuevana3.eu): sección propia, géneros, estrenos, tendencias, búsqueda y varios servidores por título.",
@@ -181,6 +181,9 @@
   },
   "signature": {
     "authorKey": "6693946bd5c56196960959c4b9665fad5094374bcb85ddb282f8bf762c835263",
-    "value": "34ec595fa1c9bfc9f41c615efdb0de47fa655776b4b360fdfb7e3bc48e0e38381400f939bfef1dc7eb2bf0b2e6d7016663f030cbac61e4fc9fe7e9aa519cfb09"
-  }
+    "value": "b37b441e1ccbd832dd1f8abec087146231364de07aab5a5af31a0b8f14c82ebbb32376f9fdf3dd380f448e0e8bb31fcb2a2a357bad8de317cf6b39e6173e390e"
+  },
+  "bundles": [
+    "xuper-plugin/kino-plugin-kino-resolver"
+  ]
 }
