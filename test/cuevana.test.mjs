@@ -9,7 +9,7 @@ const next = (props) => `<script id="__NEXT_DATA__" type="application/json">${JS
 test("parseCards reads kind, slug, year, rating and the real, smaller TMDB picture", () => {
   const c = parseCards(CARD("pelicula", "bad-apples", "La manzana &amp; co", 2026) + CARD("serie", "x", "X", 2020) + CARD("pelicula", "bad-apples", "dup", 2026));
   assert.equal(c.length, 2);
-  assert.deepEqual(c[0], { slug: "bad-apples", kind: "movie", title: "La manzana & co", year: 2026, poster: "https://image.tmdb.org/t/p/w500/a.jpg", rating: 6.49 });
+  assert.deepEqual(c[0], { slug: "bad-apples", kind: "movie", tmdb: undefined, title: "La manzana & co", year: 2026, poster: "https://image.tmdb.org/t/p/w500/a.jpg", rating: 6.49 });
   assert.equal(c[1].kind, "series");
 });
 
@@ -45,4 +45,15 @@ test("parsePlayer reads the video address and maps a mirror", () => {
   assert.equal(parsePlayer("var url = 'https://streamwish.to/e/abc'"), "https://vibuxer.com/e/abc");
   assert.equal(fixHost("https://hglink.to/e/q"), "https://vibuxer.com/e/q");
   assert.equal(parsePlayer("nothing"), null);
+});
+
+test("parseCards takes the TMDB id from the page data, by kind, and ignores a mismatched one", () => {
+  const data = next({ movies: [
+    { slug: { name: "bad-apples" }, TMDbId: "10016", url: { slug: "movies/10016/bad-apples" } },
+    { slug: { name: "x" }, TMDbId: "5", url: { slug: "series/6/x" } },
+  ] });
+  const c = parseCards(CARD("pelicula", "bad-apples", "A", 2026) + CARD("serie", "x", "X", 2020) + CARD("serie", "bad-apples", "B", 2020) + data);
+  assert.equal(c[0].tmdb, 10016);
+  assert.equal(c[1].tmdb, undefined);
+  assert.equal(c[2].tmdb, undefined, "a movie id is never put on a series");
 });

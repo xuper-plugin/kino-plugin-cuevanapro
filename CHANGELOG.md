@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.15
+
+- Items carry the title's TMDB id (from the listing's own page data) so playback reports identify it
+
 ## 0.5.13
 
 - The catalog door also lists a series' episodes, for the author's other plugins (std 1.10.1)

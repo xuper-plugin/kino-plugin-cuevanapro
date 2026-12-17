@@ -1,7 +1,7 @@
 {
   "id": "cuevanapro",
   "name": "Cuevana Pro",
-  "version": "0.5.14",
+  "version": "0.5.15",
   "apiVersion": 31,
   "entry": "plugin.js",
   "icon": "icon.png",
@@ -181,7 +181,7 @@
   },
   "signature": {
     "authorKey": "6693946bd5c56196960959c4b9665fad5094374bcb85ddb282f8bf762c835263",
-    "value": "b37b441e1ccbd832dd1f8abec087146231364de07aab5a5af31a0b8f14c82ebbb32376f9fdf3dd380f448e0e8bb31fcb2a2a357bad8de317cf6b39e6173e390e"
+    "value": "7dfc52c2c0d3a548e597e5126900ed328de682976e1cbb179ec2ad8cea6abb57ab4788e3349ce7ae23beb7b851fd13fba5b5928b35acf9b27eaf87097f8a0000"
   },
   "bundles": [
     "xuper-plugin/kino-plugin-kino-resolver"

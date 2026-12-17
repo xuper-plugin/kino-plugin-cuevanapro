@@ -44,6 +44,12 @@ export function posterOf(src) {
 export function parseCards(html) {
   const out = [];
   const seen = new Set();
+  // The page's own JSON lists the same titles with their TMDB id; the url ("series/<id>/<slug>") says if it is a movie or a series.
+  const tmdbOf = new Map();
+  for (const m of (nextData(html) || {}).movies || []) {
+    const u = /^(movies|series)\/(\d+)\//.exec((m.url && m.url.slug) || "");
+    if (u && m.slug && m.slug.name && Number(m.TMDbId) > 0 && Number(m.TMDbId) === Number(u[2])) tmdbOf.set((u[1] === "movies" ? "movie" : "series") + m.slug.name, Number(m.TMDbId));
+  }
   for (const c of String(html || "").split('<li class="TPostMv"').slice(1)) {
     const href = /href="\/ver-(pelicula|serie)\/([^"\/?#]+)"/.exec(c);
     const title = /<span class="Title block">([\s\S]*?)<\/span>/.exec(c);
@@ -52,7 +58,8 @@ export function parseCards(html) {
     const pic = /<img[^>]*\bsrc="([^"]+)"/.exec(c);
     const year = /<span class="Year">\s*(\d{4})/.exec(c) || /class="Date[^"]*">\s*(\d{4})/.exec(c);
     const vote = /<span class="Vote[^"]*">\s*([\d.]+)/.exec(c);
-    out.push({ slug: href[2], kind: href[1] === "pelicula" ? "movie" : "series", title: text(title[1]), year: year ? Number(year[1]) : undefined, poster: pic ? sized(posterOf(pic[1]), "w500") : "", rating: vote ? Number(vote[1]) : undefined });
+    const kind = href[1] === "pelicula" ? "movie" : "series";
+    out.push({ slug: href[2], kind, tmdb: tmdbOf.get(kind + href[2]), title: text(title[1]), year: year ? Number(year[1]) : undefined, poster: pic ? sized(posterOf(pic[1]), "w500") : "", rating: vote ? Number(vote[1]) : undefined });
   }
   return out;
 }

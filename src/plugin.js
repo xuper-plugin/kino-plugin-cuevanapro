@@ -96,6 +96,7 @@ function toItem(card, genreName) {
   };
   if (card.poster) item.poster = card.poster;
   if (card.year) item.year = String(card.year);
+  if (card.tmdb) item.ids = { tmdb: card.tmdb };
   if (card.rating) item.rating = card.rating;
   if (genreName) item.genres = [genreName];
   return item;
