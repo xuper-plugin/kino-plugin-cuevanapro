@@ -8,18 +8,21 @@ Plugin de [Kino](https://github.com/kinotvapp/kino-light) para ver **películas 
 
 ## Instalar
 
-En Kino: **Ajustes ▸ Plugins ▸ Agregar**, y pega:
+En Kino: **Plugins ▸ Agregar plugins ▸ +** (en la TV, **Ajustes ▸ Plugins ▸ +**), y pega:
 
 ```
 xuper-plugin/kino-plugin-cuevanapro
 ```
+
+Necesita el plugin **Kino Resolver** (`xuper-plugin/kino-plugin-kino-resolver`), que abre los servidores de video: mientras falte,
+la pantalla muestra el botón para instalarlo y no reproduce nada.
 
 Kino pide tres permisos en rojo: *abrir páginas web ocultas para encontrar el video*, *reproducir video desde cualquier servidor que indique* y *conectarse a cualquier servidor público* (solo https, nunca tu red local).
 Hacen falta para VOE, que arma su dirección con JavaScript, y para las direcciones de video que cambian de dominio.
 
 ## Qué trae
 
-- **Una sección propia** («Cuevana Pro») con cinco pestañas —*Novedades*, *Películas*, *Series*, *Estrenos* y *Géneros*— y un destacado.
+- **Una pantalla propia** (se abre desde el botón **Plugins**) con cinco pestañas —*Novedades*, *Películas*, *Series*, *Estrenos* y *Géneros*— y un destacado.
 - **Inicio** con películas y series actualizadas, estrenos y tendencias.
 - **Categorías**: 12 géneros, cada uno con su lista por páginas.
 - **Búsqueda** (también dentro de Películas o Series), **ficha** con sinopsis, géneros, año, duración y nota, **temporadas y episodios** con su fecha
@@ -28,13 +31,8 @@ Hacen falta para VOE, que arma su dirección con JavaScript, y para las direccio
 
 ## Servidores
 
-Cada título trae servidores por idioma. Kino abre primero el idioma que elijas y deja los demás en el menú **Servidor**:
-
-| Servidor | Cómo se abre |
-| --- | --- |
-| StreamWish y VidHide | peticiones normales, sin navegador (StreamWish por `vibuxer.com`: `streamwish.to` ya solo devuelve un cargador de JavaScript) |
-| VOE | el navegador oculto de Kino (`kino.browser`), una sola página por título |
-| DoodStream, Streamtape, Netu | no se usan (DoodStream rechaza las peticiones; los otros no tienen lector) |
+Cada título trae servidores por idioma (StreamWish, VidHide, VOE, DoodStream, Streamtape…). Los abre Kino Resolver y, si no puede con uno,
+Kino lo intenta en un navegador oculto. Se prueba primero el idioma que elijas y los demás quedan en el menú **Servidor**. Netu no se usa.
 
 ## Desarrollo
 
